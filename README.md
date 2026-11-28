@@ -1,54 +1,109 @@
-\# Multimodal RAG System
+Multimodal Retrieval-Augmented Generation (RAG) System Using FAISS and Ollama
 
+Project Procedure
 
+1. User Login
 
-\## Copyright and Usage Notice
+The user opens the Streamlit web application.
 
+User or Admin logs in to access the dashboard.
 
+The user connects to the system.
 
-Copyright © 2026 Palguni B.S. All Rights Reserved.
+2. Document Upload
 
+The user uploads PDF documents or image files.
 
+The system accepts the supported file formats.
 
-This project is an academic project developed by Palguni B.S.
+Uploaded files are passed for content extraction.
 
+3. Content Extraction
 
+PyMuPDF and pdfplumber are used to extract text from PDF files.
 
-The project is provided for educational and evaluation purposes only.
+Tesseract OCR extracts text from scanned images.
 
+BLIP is used to generate image descriptions.
 
+Extracted information is prepared for processing.
 
-You may view this project for learning and evaluation purposes.
+4. Text Preprocessing and Chunking
 
+The extracted content is cleaned and processed.
 
+Large text is divided into smaller chunks.
 
-You may NOT:
+Chunk overlap helps preserve important context.
 
-\- Copy the complete source code and publish it as your own project.
+5. Embedding Generation
 
-\- Upload this project or a substantially similar copy to another GitHub repository.
+Sentence Transformers converts text chunks into numerical vectors called embeddings.
 
-\- Redistribute or republish the source code without permission.
+These embeddings represent the meaning of the content.
 
-\- Claim this project or its source code as your own work.
+6. FAISS Vector Database
 
+FAISS stores the generated embeddings.
 
+It performs similarity searches to identify relevant information.
 
-Permission from the author is required before redistributing,
+Relevant document chunks are retrieved based on the user's question.
 
-republishing, or uploading this project to another repository.
+7. Question Processing
 
+The user enters a question in the Streamlit dashboard.
 
+The question is converted into an embedding.
 
-If you use ideas or portions of this project, please give proper
+FAISS searches for the most relevant content.
 
-credit to the original author.
+8. Answer Generation Using Ollama
 
+Retrieved information is passed as context to the Ollama language model.
 
+The local Llama 3.2 model uses the retrieved information to generate an answer.
 
-\## Author
+This process helps provide context-based responses.
 
+9. Displaying Results
 
+The generated answer is displayed in the Streamlit dashboard.
+
+Users can ask additional questions about uploaded documents.
+
+10. RAG and Without-RAG Comparison
+
+The system compares answers generated with retrieved document context against answers generated without retrieval.
+
+This helps demonstrate the usefulness of the RAG approach.
+
+Technologies Used
+
+Python
+
+Streamlit
+
+FAISS
+
+Ollama (Llama 3.2)
+
+Sentence Transformers
+
+PyMuPDF
+
+pdfplumber
+
+Tesseract OCR
+
+BLIP
+
+PIL (Pillow)
+
+Expected Outcome
+
+The system provides a user-friendly platform for retrieving information from uploaded PDF documents and images. It combines multimodal content extraction, FAISS-based similarity search, and Ollama-based answer generation to provide context-aware responses.
+
+Author
 
 Palguni B.S.
-
